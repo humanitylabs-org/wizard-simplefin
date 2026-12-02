@@ -7,7 +7,7 @@ category: system
 version: 0.1.8
 summary: Connect your banks through SimpleFIN. Your apps get read-only accounts, balances and transactions.
 tags: [finance]
-license: GPL-3.0-only
+license: MIT
 source: https://github.com/oscarhenrycollins/wizard-simplefin
 runtime:
   kind: runtipi
