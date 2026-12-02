@@ -3,7 +3,7 @@ name: wizard-simplefin
 description: Use when the owner asks about his bank accounts, balances or transactions, or another app needs bank data.
 version: 0.1.0
 author: Hermes Agent
-license: GPL-3.0-only
+license: MIT
 platforms: [linux, macos]
 metadata:
   hermes:
