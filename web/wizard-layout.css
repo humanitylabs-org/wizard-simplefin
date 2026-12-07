@@ -32,9 +32,14 @@
 .wz-more > summary::-webkit-details-marker { display: none; }
 
 /* ---------- the one pop-up (rule 4): bottom sheet when narrow, centred card when wide. Behaviour: style/sheet.js ---------- */
-.wz-sheet { color: var(--ink); background: var(--wz-overlay); border: 1px solid var(--line-2); border-radius: var(--r); padding: var(--wz-space-4); width: min(520px, calc(100% - 24px)); max-width: none; max-height: 85%; overflow: auto; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+/* A panel that carries text is never see-through (rule since 28 Oct 2026, wizard-simplefin#7). Hosted, the shell sends a
+ * transparent canvas, a translucent --wz-overlay and no --wz-panel, so the overlay tint is painted over a solid panel,
+ * and under that a fixed solid colour in case a host sends a transparent base too. Same tint as before, no blur. */
+:root { --app-solid: #05030c; --app-panel: var(--wz-panel, var(--wz-base, var(--app-solid))); }
+html[data-color-scheme="light"] { --app-solid: #ffffff; }
+.wz-sheet { color: var(--ink); background: linear-gradient(var(--wz-overlay), var(--wz-overlay)), linear-gradient(var(--app-panel), var(--app-panel)), var(--app-solid); border: 1px solid var(--line-2); border-radius: var(--r); padding: var(--wz-space-4); width: min(520px, calc(100% - 24px)); max-width: none; max-height: 85%; overflow: auto; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .wz-sheet::backdrop { background: color-mix(in srgb, var(--wz-base) 74%, transparent); }
-.wz-sheet-x { position: sticky; top: 0; float: right; width: 36px; height: 36px; margin: -6px -6px 0 8px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: var(--fill); font-size: 18px; line-height: 1; z-index: 1; }
+.wz-sheet-x { position: sticky; top: 0; float: right; width: 36px; height: 36px; margin: -6px -6px 0 8px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--wz-overlay), var(--wz-overlay)), linear-gradient(var(--app-panel), var(--app-panel)), var(--app-solid); font-size: 18px; line-height: 1; z-index: 1; }
 .wz-sheet-grip { display: none; }
 .wz-sheet > h2 { margin: 0 0 var(--wz-space-3); font-size: 17px; font-weight: 700; }
 @media (max-width: 599px) {
