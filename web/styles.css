@@ -8,6 +8,8 @@
 button:where(.wz-button), a:where(.wz-button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: var(--r-tile); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 button:where(.wz-button.secondary), a:where(.wz-button.secondary) { background: var(--fill); color: var(--ink); border: 1px solid var(--line-2); }
 button:where(.wz-button:disabled) { opacity: .45; cursor: default; }
+/* Confirm pairs (wizard-ux#3012): an irreversible answer keeps the kit's destructive look, never the accent fill. */
+button:where(.wz-button.destructive) { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); border: 1px solid var(--danger); }
 
 .sf-scroll { padding-top: 12px; padding-bottom: 32px; display: flex; flex-direction: column; gap: var(--wz-space-3); }
 .wz-sec + .wz-sec { border-top: 0; }
