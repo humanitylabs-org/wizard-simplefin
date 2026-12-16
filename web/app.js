@@ -88,7 +88,7 @@ function renderSheet() {
   const acts = h('div', 'wz-actions');
   if (confirming) {
     body.append(h('p', 'sf-sheet-note', 'Disconnect SimpleFIN? Your synced data is deleted from this box. To fully revoke access, also delete the "Wizard" app connection in SimpleFIN.'));
-    const yes = h('button', 'wz-button', 'Disconnect'); yes.type = 'button'; yes.onclick = disconnect;
+    const yes = h('button', 'wz-button destructive', 'Disconnect'); yes.type = 'button'; yes.onclick = disconnect;
     const no = h('button', 'wz-button secondary', 'Cancel'); no.type = 'button'; no.onclick = () => { confirming = false; renderSheet(); };
     acts.append(yes, no); body.append(acts); return;
   }
